@@ -1,6 +1,6 @@
 ---
 name: ui-rtl-adapter
-description: This skill should be used when users need to adapt UI design files for Arabic language RTL (Right-to-Left) layout. Triggers include phrases like "将UI设计图转为阿拉伯语RTL布局", "UI设计图阿拉伯语从右到左适配", "RTL适配阿拉伯语UI设计", "阿拉伯语地区UI设计RTL转换", or similar expressions. Supports Figma, Sketch, PSD, PNG, JPG formats. Performs layout flipping, text direction adjustment, UI element repositioning, icon mirroring, and generates adaptation reports with comparison views.
+description: This skill should be used when users need to adapt UI design files for Arabic language RTL (Right-to-Left) layout. Triggers include phrases like "将UI设计图转为阿拉伯语RTL布局", "UI设计图阿拉伯语从右到左适配", "RTL适配阿拉伯语UI设计", "阿拉伯语地区UI设计RTL转换", "翻译UI文案为阿拉伯语", "适配阿语界面", or similar expressions. Supports Figma, Sketch, PSD, PNG, JPG formats. Performs full element-level RTL adaptation (not just module-level): layout containers, navigation, form elements, buttons, lists, media controls, dialogs - each with individual mirroring rules. Also translates all visible UI text to Arabic. Generates adaptation report with comparison views.
 ---
 
 # UI RTL Adapter - 阿拉伯语UI布局适配
@@ -42,30 +42,47 @@ description: This skill should be used when users need to adapt UI design files 
 ### Step 2: Confirmation (确认)
 
 触发后自动确认：
-> "是否需要适配阿拉伯语RTL布局（从右到左），并保留原有设计风格、色彩及元素细节？"
+> "是否需要适配阿拉伯语RTL布局（从右到左），并将所有文案翻译为阿拉伯语？"
 
 ### Step 3: Core Adaptation (核心适配)
+
+> ⚠️ **重要原则：不仅镜像大模块，每个UI元素都需要单独处理！**
+> 详细元素级规则见 `instructions.md`
 
 #### 3.1 整体布局翻转
 - 水平镜像翻转整个设计图
 - 保持页面比例、色彩、元素尺寸不变
 
-#### 3.2 文字适配
-- 将文字方向调整为从右到左排列
-- 保持原有文字内容不变
-- 推荐阿拉伯语UI字体：Amiri、Tajawal、Cairo
+#### 3.2 元素级逐项适配
+按以下类别逐一处理（详细规则见 `instructions.md`）：
 
-#### 3.3 UI元素适配
-- **导航栏**：选项从右到左排列，返回/菜单按钮位置镜像翻转
-- **按钮与输入框**：文本RTL排列，光标从右侧开始
-- **卡片与列表**：布局RTL排列，序号、时间戳右移
-- **图标**：方向性图标水平翻转（箭头、前进/后退等），无方向图标保持不变
-- **弹窗**：标题、内容RTL排列，确认/取消按钮位置对调
+**布局容器**：侧边栏、抽屉导航、模态框位置全部镜像
 
-#### 3.4 细节校验
-- 检测元素重叠、错位、文字截断
-- 确保色彩、阴影、圆角、边框与原设计一致
-- 检查文化禁忌元素（猪、酒相关）
+**导航元素**：Logo、Tab、面包屑、返回/关闭按钮、下拉菜单、分页器
+
+**表单元素**：输入光标方向、标签位置、复选框/单选框、开关Toggle方向、搜索图标、滑动条
+
+**按钮元素**：主次按钮位置对调、按钮组顺序反转、按钮内图标+文字内部顺序反转、FAB位置
+
+**卡片与列表**：头像/序号/操作按钮/时间戳位置、进度条方向、评分星级方向
+
+**媒体播放**：上一首/下一首位置对调、轮播方向反转（播放进度条方向不变）
+
+**对话框**：Toast滑入方向、确认/取消按钮位置对调、Tooltip箭头
+
+**图标翻转**：箭头类、导航类、音量喇叭需翻转；播放▶、品牌Logo、对称图形不翻转
+
+**永远LTR**：数字、货币、URL、邮箱、电话号码、代码块、播放进度条
+
+#### 3.3 阿拉伯语文案翻译
+- 翻译所有可见UI文字为阿拉伯语
+- 确保翻译文字方向为RTL
+- 预留文本扩展空间（阿语比中/英文长20-30%）
+- 常用文案翻译参考见 `instructions.md` Step 3
+
+#### 3.4 文化合规检查
+- 规避：猪、酒类、不当手势、非伊斯兰宗教符号
+- 颜色：绿色（神圣）✅ 正面使用；红色 ⚠️ 仅错误状态
 
 ### Step 4: Output Generation (输出)
 
