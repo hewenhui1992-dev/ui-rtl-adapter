@@ -220,10 +220,10 @@ https://material.io/design/usability/bidirectionality.html
 | 返回按钮 | 左上角 | 右上角 | 返回/关闭按钮镜像 |
 | 操作按钮 | 右下角 | 左下角 | FAB按钮位置镜像 |
 
-#### 10.2.2 文字排版
+#### 10.2.2 文字排版（统一使用 HarmonyOS Sans）
 ```
 阿拉伯语文字属性:
-- 字体族: "Tajawal", "Cairo", "Noto Sans Arabic"
+- 字体族: "HarmonyOS Sans", "HarmonyOS Sans SC", "PingFang SC", sans-serif
 - 文字方向: direction: rtl
 - 行高: 增加15-20%（阿拉伯文字体特性）
 - 字间距: 0-0.5px（避免过疏）

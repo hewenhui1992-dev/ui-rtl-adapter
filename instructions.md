@@ -228,6 +228,46 @@ async function translateToArabic(text) {
 - 专有名词（产品名/功能名）：保留原样或音译
 - UI 控件文本：简洁翻译
 
+**阿拉伯语字体设置（统一使用 HarmonyOS Sans）：**
+
+```css
+/* 阿拉伯语文字样式 */
+[lang="ar"],
+.arabic-text {
+    font-family: "HarmonyOS Sans", "HarmonyOS Sans SC", "PingFang SC", 
+                 "Microsoft YaHei", sans-serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+    unicode-bidi: embed;
+}
+
+/* Figma 原型设计字体设置 */
+阿拉伯语文本图层:
+  字体: HarmonyOS Sans / HarmonyOS Sans SC
+  字号: 与原设计保持一致
+  行高: 1.5-1.8
+  字间距: 0-0.5px
+```
+
+```swift
+// iOS SwiftUI 阿拉伯语文本
+Text("تسجيل الدخول")
+    .font(.custom("HarmonyOSSansSC-Regular", size: 16))
+    .multilineTextAlignment(.trailing)
+    .environment(\.layoutDirection, .rightToLeft)
+```
+
+```kotlin
+// Android Compose 阿拉伯语文本
+Text(
+    text = "تسجيل الدخول",
+    fontFamily = FontFamily.SansSerif,
+    textDirection = TextDirection.RTL,
+    textAlign = TextAlign.End
+)
+```
+
 #### 3.2 内置常用翻译对照表（兜底）
 
 #### 3.3 常用UI导航文案
