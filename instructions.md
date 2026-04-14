@@ -175,9 +175,62 @@
 
 ### Step 3: 阿拉伯语文案翻译
 
-> 将设计图中的所有可见文字翻译为阿拉伯语，并确保方向正确。
+> **翻译策略：优先联网翻译，内置对照表兜底**
 
-#### 3.1 常用UI导航文案
+#### 3.1 联网翻译（首选）
+
+使用 Google Translate API 进行实时翻译：
+
+**Python 示例：**
+```python
+import urllib.request
+import urllib.parse
+import json
+
+def translate_to_arabic(text):
+    url = "https://translate.googleapis.com/translate_a/single"
+    params = {
+        "client": "gtx",
+        "sl": "zh-CN",  # 源语言：中文
+        "tl": "ar",     # 目标语言：阿拉伯语
+        "dt": "t",
+        "q": text
+    }
+    query = urllib.parse.urlencode(params)
+    full_url = f"{url}?{query}"
+    
+    with urllib.request.urlopen(full_url, timeout=10) as response:
+        result = json.loads(response.read())
+        return result[0][0][0]
+
+# 使用示例
+print(translate_to_arabic("登录"))  # 输出: تسجيل الدخول
+```
+
+**curl 命令行：**
+```bash
+curl -s "https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=ar&dt=t&q=登录"
+```
+
+**Node.js 示例：**
+```javascript
+async function translateToArabic(text) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=ar&dt=t&q=${encodeURIComponent(text)}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    return data[0][0][0];
+}
+```
+
+**翻译原则：**
+- 短文案（≤10字符）：直译
+- 长文案（>10字符）：意译，保持专业感
+- 专有名词（产品名/功能名）：保留原样或音译
+- UI 控件文本：简洁翻译
+
+#### 3.2 内置常用翻译对照表（兜底）
+
+#### 3.3 常用UI导航文案
 
 | 中文 | 阿拉伯语 |
 |------|----------|

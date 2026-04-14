@@ -75,10 +75,13 @@ description: This skill should be used when users need to adapt UI design files 
 **永远LTR**：数字、货币、URL、邮箱、电话号码、代码块、播放进度条
 
 #### 3.3 阿拉伯语文案翻译
-- 翻译所有可见UI文字为阿拉伯语
+- **联网翻译（首选）**：调用 Google Translate API 实时翻译任意文案
+  - API：`https://translate.googleapis.com/translate_a/single`
+  - 参数：`sl=zh-CN&tl=ar&dt=t`
+  - 支持 Python/curl/Node.js 调用（详见 `instructions.md` Step 3）
+- **内置对照表（兜底）**：80+ 常用UI文案，详见 `instructions.md` Step 3.2
 - 确保翻译文字方向为RTL
 - 预留文本扩展空间（阿语比中/英文长20-30%）
-- 常用文案翻译参考见 `instructions.md` Step 3
 
 #### 3.4 文化合规检查
 - 规避：猪、酒类、不当手势、非伊斯兰宗教符号
